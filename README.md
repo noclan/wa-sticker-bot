@@ -16,6 +16,7 @@ kamu chat dia dari nomor utama.
 | `!mp3 <link>` | Download lagu MP3 dari YouTube |
 | `!ai <tanya>` | Tanya AI (jawab singkat, bahasa Indonesia) |
 | `!remind 10m <teks>` | Pengingat (m = menit, h = jam; maks 20, tersimpan) |
+| `!ping` | Cek bot online, uptime, memori |
 | `!menu` / `!help` | Lihat menu |
 
 Kirim gambar/video terus reply pakai `!steal`, atau kirim gambar dengan

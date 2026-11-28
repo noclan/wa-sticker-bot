@@ -402,6 +402,7 @@ const MENU = `Bot stiker calista 🤖
 !mp3 <link> — download lagu MP3 dari YouTube
 !ai <tanya> — tanya AI
 !remind 10m <teks> — pengingat
+!ping — cek bot online + uptime
 !menu — lihat menu ini
 
 Kirim gambar/video terus reply pakai !steal. Video/GIF maks 10 detik.`;
@@ -424,6 +425,14 @@ async function handleMessage(sock, msg) {
   try {
     if (cmd === 'menu' || cmd === 'help' || cmd === 'start') {
       await reply(MENU);
+      return;
+    }
+
+    if (cmd === 'ping' || cmd === 'status') {
+      const up = Math.floor(process.uptime());
+      const h = Math.floor(up / 3600), m = Math.floor((up % 3600) / 60), s = up % 60;
+      const mem = (process.memoryUsage().rss / 1024 / 1024).toFixed(0);
+      await reply(`bot online ✅\nuptime: ${h}j ${m}m ${s}d\nmemori: ${mem} MB\nnode ${process.version}`);
       return;
     }
 

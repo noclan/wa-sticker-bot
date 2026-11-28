@@ -645,9 +645,22 @@ async function start() {
   activeSock = sock;
   scheduleAllReminders();
 
+  // Pairing pakai kode (tanpa scan QR): jalankan dengan PAIRING_NUMBER=62xxxx
+  if (!state.creds.registered && process.env.PAIRING_NUMBER) {
+    const num = process.env.PAIRING_NUMBER.replace(/\D/g, '');
+    setTimeout(async () => {
+      try {
+        const code = await sock.requestPairingCode(num);
+        log('KODE PAIRING WA (masukkan di WA Bisnis > Perangkat tertaut > Tautkan dengan nomor telepon):', code);
+      } catch (e) {
+        log('gagal minta kode pairing:', e?.message || e);
+      }
+    }, 3000);
+  }
+
   sock.ev.on('connection.update', (update) => {
     const { connection, lastDisconnect, qr } = update;
-    if (qr) {
+    if (qr && !process.env.PAIRING_NUMBER) {
       log('Scan QR ini pakai nomor WA Bisnis cadangan:');
       qrcode.generate(qr, { small: true });
     }

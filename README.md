@@ -52,6 +52,12 @@ pm2 logs wa-sticker-bot
 4. Setelah tersambung, log menampilkan `bot online ✅`.
 5. Tes dari nomor utama: kirim gambar ke nomor bot, reply `!steal`.
 
+**Kalau QR susah di-scan** (tampil di HP yang sama dengan WA-nya), pakai kode
+pairing: `pm2 delete wa-sticker-bot` lalu
+`PAIRING_NUMBER=62xxxxxxxxxx pm2 start ecosystem.config.js`. Bot mencetak kode
+8 karakter di log; masukkan di WA Bisnis → Perangkat tertaut → Tautkan
+perangkat → "Tautkan dengan nomor telepon".
+
 Sesi login tersimpan di folder `auth/` (sudah di-`.gitignore`, jangan
 di-commit). Kalau logout, bot otomatis hapus sesi lama dan menampilkan QR baru.
 
